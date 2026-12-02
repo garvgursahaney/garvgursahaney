@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 150" width="800" height="150">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="ground" x1="0" x2="1">
+      <stop offset="0" stop-color="#011A12" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#50C878"/>
+      <stop offset="1" stop-color="#011A12" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground -->
+  <rect x="0" y="131" width="800" height="2" fill="url(#ground)"/>
+
+  <!-- moving ground dashes for a sense of speed -->
+  <g stroke="#0B3D2E" stroke-width="2" stroke-linecap="round">
+    <line x1="0" y1="140" x2="30" y2="140"/>
+    <line x1="120" y1="140" x2="150" y2="140"/>
+    <line x1="240" y1="140" x2="270" y2="140"/>
+    <line x1="360" y1="140" x2="390" y2="140"/>
+    <line x1="480" y1="140" x2="510" y2="140"/>
+    <line x1="600" y1="140" x2="630" y2="140"/>
+    <line x1="720" y1="140" x2="750" y2="140"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-120 0" dur="0.8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- runner travels across -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-60 90;860 90" dur="6s" repeatCount="indefinite"/>
+
+    <!-- speed lines -->
+    <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round" opacity="0.8">
+      <line x1="-22" y1="-30" x2="-46" y2="-30"><animate attributeName="opacity" values="0;1;0" dur="0.4s" repeatCount="indefinite"/></line>
+      <line x1="-26" y1="-16" x2="-58" y2="-16"><animate attributeName="opacity" values="1;0;1" dur="0.4s" repeatCount="indefinite"/></line>
+      <line x1="-20" y1="-2" x2="-40" y2="-2"><animate attributeName="opacity" values="0;1;0" dur="0.5s" repeatCount="indefinite"/></line>
+    </g>
+
+    <!-- body bob -->
+    <g filter="url(#glow)" stroke="#50C878" stroke-width="4" stroke-linecap="round" fill="none">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="0.3s" repeatCount="indefinite"/>
+
+      <!-- back leg -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="40 0 0;-40 0 0;40 0 0" dur="0.6s" repeatCount="indefinite"/>
+        <line x1="0" y1="0" x2="0" y2="20"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 0 20;60 0 20;0 0 20" dur="0.6s" repeatCount="indefinite"/>
+          <line x1="0" y1="20" x2="0" y2="40"/>
+        </g>
+      </g>
+
+      <!-- front leg -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-40 0 0;40 0 0;-40 0 0" dur="0.6s" repeatCount="indefinite"/>
+        <line x1="0" y1="0" x2="0" y2="20"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="60 0 20;0 0 20;60 0 20" dur="0.6s" repeatCount="indefinite"/>
+          <line x1="0" y1="20" x2="0" y2="40"/>
+        </g>
+      </g>
+
+      <!-- torso, leaning forward -->
+      <line x1="0" y1="0" x2="8" y2="-34"/>
+
+      <!-- back arm -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-50 7 -30;50 7 -30;-50 7 -30" dur="0.6s" repeatCount="indefinite"/>
+        <polyline points="7,-30 7,-16 15,-10"/>
+      </g>
+
+      <!-- front arm -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="50 7 -30;-50 7 -30;50 7 -30" dur="0.6s" repeatCount="indefinite"/>
+        <polyline points="7,-30 7,-16 15,-10"/>
+      </g>
+
+      <!-- head -->
+      <circle cx="11" cy="-45" r="9" fill="#011A12"/>
+      <!-- headband -->
+      <line x1="3" y1="-48" x2="-8" y2="-44" stroke="#D4AF37" stroke-width="3">
+        <animate attributeName="y2" values="-44;-50;-44" dur="0.3s" repeatCount="indefinite"/>
+      </line>
+    </g>
+  </g>
+</svg>
